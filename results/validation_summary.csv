@@ -1,0 +1,65 @@
+category,check,status,metric,details
+Artifact loading,raw waveform file,PASS,,/Users/ponoma/Documents/ncvm_pit/data/raw/waveforms.npz
+Artifact loading,metadata file,PASS,,/Users/ponoma/Documents/ncvm_pit/data/raw/metadata.csv
+Artifact loading,feature file,PASS,,/Users/ponoma/Documents/ncvm_pit/data/processed/features.csv
+Artifact loading,model performance file,PASS,,/Users/ponoma/Documents/ncvm_pit/results/model_performance.csv
+Artifact loading,model performance by sensing mode file,PASS,,/Users/ponoma/Documents/ncvm_pit/results/model_performance_by_sensing_mode.csv
+Artifact loading,compatible prediction files,PASS,5,"Baseline Linear Regression Raw RMS, Physics-Guided RMS Inversion, DSP Linear Regression, Random Forest DSP ML, Support Vector DSP ML"
+Dataset integrity,expected metadata sample count,PASS,16875/16875,
+Dataset integrity,expected feature sample count,PASS,16875/16875,
+Dataset integrity,raw waveform arrays present,PASS,,"['baseline_waveforms', 'differential_waveforms', 'time_seconds']"
+Dataset integrity,raw waveform shapes match metadata,PASS,"baseline=(16875, 2000), differential=(16875, 2000)",
+Dataset integrity,metadata has no missing values,PASS,0,
+Dataset integrity,features have no missing values,PASS,0,
+Dataset integrity,metadata and features sample_id alignment,PASS,,
+Dataset integrity,equal sample count per sensing_mode,PASS,"{'adaptive': 3375, 'baseline': 3375, 'differential': 3375, 'differential_shielded': 3375, 'shielded': 3375}",Expected 3375 samples per mode.
+Dataset integrity,true_vrms level counts,PASS,"{50: 1875, 75: 1875, 100: 1875, 125: 1875, 150: 1875, 175: 1875, 200: 1875, 225: 1875, 250: 1875}","Expected levels [50, 75, 100, 125, 150, 175, 200, 225, 250], each with 1875 samples."
+Dataset integrity,distance_mm level counts,PASS,"{5: 3375, 10: 3375, 15: 3375, 20: 3375, 30: 3375}","Expected levels [5, 10, 15, 20, 30], each with 3375 samples."
+Dataset integrity,offset_mm level counts,PASS,"{-10: 3375, -5: 3375, 0: 3375, 5: 3375, 10: 3375}","Expected levels [-10, -5, 0, 5, 10], each with 3375 samples."
+Dataset integrity,snr_db level counts,PASS,"{20: 5625, 30: 5625, 40: 5625}","Expected levels [20, 30, 40], each with 5625 samples."
+Physics sanity,adaptive: mean sensor RMS increases with true voltage,PASS,Spearman rho=1.0000,Computed on mean filtered_rms grouped by true_vrms.
+Physics sanity,adaptive: sample-level voltage/RMS correlation,PASS,Spearman rho=0.7680,Lower values can occur when geometry variation dominates individual samples.
+Physics sanity,baseline: mean sensor RMS increases with true voltage,PASS,Spearman rho=1.0000,Computed on mean filtered_rms grouped by true_vrms.
+Physics sanity,baseline: sample-level voltage/RMS correlation,PASS,Spearman rho=0.7408,Lower values can occur when geometry variation dominates individual samples.
+Physics sanity,differential: mean sensor RMS increases with true voltage,PASS,Spearman rho=0.9833,Computed on mean filtered_rms grouped by true_vrms.
+Physics sanity,differential: sample-level voltage/RMS correlation,WARNING,Spearman rho=0.4139,Lower values can occur when geometry variation dominates individual samples.
+Physics sanity,differential_shielded: mean sensor RMS increases with true voltage,PASS,Spearman rho=1.0000,Computed on mean filtered_rms grouped by true_vrms.
+Physics sanity,differential_shielded: sample-level voltage/RMS correlation,WARNING,Spearman rho=0.5372,Lower values can occur when geometry variation dominates individual samples.
+Physics sanity,shielded: mean sensor RMS increases with true voltage,PASS,Spearman rho=1.0000,Computed on mean filtered_rms grouped by true_vrms.
+Physics sanity,shielded: sample-level voltage/RMS correlation,PASS,Spearman rho=0.7734,Lower values can occur when geometry variation dominates individual samples.
+Physics sanity,adaptive: sensor RMS decreases with distance,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,baseline: sensor RMS decreases with distance,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,differential: sensor RMS decreases with distance,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,differential_shielded: sensor RMS decreases with distance,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,shielded: sensor RMS decreases with distance,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,adaptive: sensor RMS decreases with absolute offset,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,baseline: sensor RMS decreases with absolute offset,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,differential: sensor RMS decreases with absolute offset,PASS,mean Spearman rho=-0.9444,"Computed within each true_vrms group, then averaged."
+Physics sanity,differential_shielded: sensor RMS decreases with absolute offset,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Physics sanity,shielded: sensor RMS decreases with absolute offset,PASS,mean Spearman rho=-1.0000,"Computed within each true_vrms group, then averaged."
+Noise sanity,adaptive: spectral quality improves with SNR,PASS,Spearman rho=1.0000,Uses estimated_snr_like_ratio grouped by snr_db.
+Noise sanity,baseline: spectral quality improves with SNR,PASS,Spearman rho=1.0000,Uses estimated_snr_like_ratio grouped by snr_db.
+Noise sanity,differential: spectral quality improves with SNR,PASS,Spearman rho=1.0000,Uses estimated_snr_like_ratio grouped by snr_db.
+Noise sanity,differential_shielded: spectral quality improves with SNR,PASS,Spearman rho=1.0000,Uses estimated_snr_like_ratio grouped by snr_db.
+Noise sanity,shielded: spectral quality improves with SNR,PASS,Spearman rho=1.0000,Uses estimated_snr_like_ratio grouped by snr_db.
+Noise sanity,Support Vector DSP ML: overall prediction error decreases with SNR,PASS,Spearman rho=-1.0000,Uses mean absolute error grouped by snr_db.
+Noise sanity,Support Vector DSP ML: adaptive prediction error decreases with SNR,WARNING,Spearman rho=-0.5000,Mode-specific prediction error may be noisier than the overall trend.
+Noise sanity,Support Vector DSP ML: baseline prediction error decreases with SNR,WARNING,Spearman rho=1.0000,Mode-specific prediction error may be noisier than the overall trend.
+Noise sanity,Support Vector DSP ML: differential prediction error decreases with SNR,PASS,Spearman rho=-1.0000,Mode-specific prediction error may be noisier than the overall trend.
+Noise sanity,Support Vector DSP ML: differential_shielded prediction error decreases with SNR,PASS,Spearman rho=-1.0000,Mode-specific prediction error may be noisier than the overall trend.
+Noise sanity,Support Vector DSP ML: shielded prediction error decreases with SNR,WARNING,Spearman rho=-0.5000,Mode-specific prediction error may be noisier than the overall trend.
+Sensing mode,shielded variability is lower than baseline,PASS,"shielded=0.0616, baseline=0.1870",Uses std(filtered_rms / (true_vrms * estimated_coupling_factor)).
+Sensing mode,differential_shielded variability is lower than differential,PASS,"differential_shielded=0.3303, differential=0.8546",Checks whether shielding reduces differential-mode variability.
+Sensing mode,differential mode reduces 120 Hz interference ratio,PASS,"differential=0.0384, baseline=0.0483",Uses fft_120hz_magnitude / filtered_rms.
+Sensing mode,differential_shielded mode reduces 120 Hz interference ratio,PASS,"differential_shielded=0.0226, baseline=0.0483",Uses fft_120hz_magnitude / filtered_rms.
+Sensing mode,adaptive mode has higher effective sensitivity than baseline,PASS,"adaptive=0.0074, baseline=0.0051",Uses mean filtered_rms / true_vrms.
+Model outputs,overall model performance table is complete,PASS,missing_values=0,"Columns present: ['model', 'sensing_mode', 'MAE', 'RMSE', 'MAPE', 'R2']"
+Model outputs,per-mode model performance table covers all sensing modes,PASS,missing_values=0,"Modes present: ['adaptive', 'baseline', 'differential', 'differential_shielded', 'shielded']"
+Data leakage,all declared training feature columns exist,PASS,,38 unique training input columns found.
+Data leakage,training features do not include obvious target columns,PASS,,No obvious target or label columns were used as model inputs.
+Data leakage,training features avoid exact simulated coupling variables,PASS,,"Uses estimated_coupling_factor, not the hidden actual coupling_factor."
+Data leakage,physics-guided estimate uses estimated coupling,PASS,"median_error_estimated=0.000e+00, median_error_actual=1.463e+01",physics_estimate_vrms reconstructs from raw_rms / estimated_coupling_factor.
+Data leakage,exact model input feature columns,PASS,,"Baseline Linear Regression Raw RMS: ['raw_rms']
+DSP Linear Regression: ['raw_rms', 'filtered_rms', 'moving_average_rms', 'peak_value', 'peak_to_peak', 'mean_value', 'standard_deviation', 'fft_60hz_magnitude', 'fft_120hz_magnitude', 'fft_180hz_magnitude', 'estimated_snr_like_ratio']
+Random Forest DSP ML: ['raw_rms', 'filtered_rms', 'moving_average_rms', 'peak_value', 'peak_to_peak', 'mean_value', 'standard_deviation', 'fft_60hz_magnitude', 'fft_120hz_magnitude', 'fft_180hz_magnitude', 'estimated_snr_like_ratio', 'baseline_raw_rms', 'baseline_filtered_rms', 'baseline_moving_average_rms', 'baseline_peak_value', 'baseline_peak_to_peak', 'baseline_mean_value', 'baseline_standard_deviation', 'baseline_fft_60hz_magnitude', 'baseline_fft_120hz_magnitude', 'baseline_fft_180hz_magnitude', 'baseline_estimated_snr_like_ratio', 'differential_raw_rms', 'differential_filtered_rms', 'differential_moving_average_rms', 'differential_peak_value', 'differential_peak_to_peak', 'differential_mean_value', 'differential_standard_deviation', 'differential_fft_60hz_magnitude', 'differential_fft_120hz_magnitude', 'differential_fft_180hz_magnitude', 'differential_estimated_snr_like_ratio', 'estimated_coupling_factor', 'physics_estimate_vrms', 'filtered_physics_estimate_vrms', 'distance_mm', 'offset_mm']
+Support Vector DSP ML: ['raw_rms', 'filtered_rms', 'moving_average_rms', 'peak_value', 'peak_to_peak', 'mean_value', 'standard_deviation', 'fft_60hz_magnitude', 'fft_120hz_magnitude', 'fft_180hz_magnitude', 'estimated_snr_like_ratio', 'baseline_raw_rms', 'baseline_filtered_rms', 'baseline_moving_average_rms', 'baseline_peak_value', 'baseline_peak_to_peak', 'baseline_mean_value', 'baseline_standard_deviation', 'baseline_fft_60hz_magnitude', 'baseline_fft_120hz_magnitude', 'baseline_fft_180hz_magnitude', 'baseline_estimated_snr_like_ratio', 'differential_raw_rms', 'differential_filtered_rms', 'differential_moving_average_rms', 'differential_peak_value', 'differential_peak_to_peak', 'differential_mean_value', 'differential_standard_deviation', 'differential_fft_60hz_magnitude', 'differential_fft_120hz_magnitude', 'differential_fft_180hz_magnitude', 'differential_estimated_snr_like_ratio', 'estimated_coupling_factor', 'physics_estimate_vrms', 'filtered_physics_estimate_vrms', 'distance_mm', 'offset_mm']"

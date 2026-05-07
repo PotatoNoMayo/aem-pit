@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.cache/
+.matplotlib/
+.venv/
+.DS_Store
+
+# Large generated artifacts; regenerate with the project scripts.
+data/raw/waveforms.npz
+results/model_random_forest_dsp_ml.joblib
